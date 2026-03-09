@@ -22,33 +22,36 @@ A class defines:
 - **Methods**: Functions that define object behavior
 - **Static Members**: Belong to the class itself, not instances
 
-## TypeScript Class Syntax
+## Java Class Syntax
 
-```typescript
-class ClassName {
+```java
+public class ClassName {
   // Properties (fields)
-  propertyName: type;
+  private String propertyName;
+  private int anotherProperty;
 
   // Constructor
-  constructor(parameters) {
-    // Initialize properties
+  public ClassName(String propertyName, int anotherProperty) {
+    this.propertyName = propertyName;
+    this.anotherProperty = anotherProperty;
   }
 
   // Methods
-  methodName(): returnType {
+  public void methodName() {
     // Method body
   }
 
   // Static members
-  static staticProperty: type;
-  static staticMethod(): returnType {
+  public static String staticProperty = "value";
+
+  public static void staticMethod() {
     // Static method body
   }
 }
 
 // Creating objects (instantiation)
-const obj1 = new ClassName(args);
-const obj2 = new ClassName(args);
+ClassName obj1 = new ClassName("value", 10);
+ClassName obj2 = new ClassName("value2", 20);
 ```
 
 ## Components of a Class
@@ -56,23 +59,23 @@ const obj2 = new ClassName(args);
 ### 1. Properties (Fields/Attributes)
 Variables that hold data for each object.
 
-```typescript
-class Person {
-  name: string;
-  age: number;
-  email: string;
+```java
+public class Person {
+  private String name;
+  private int age;
+  private String email;
 }
 ```
 
 ### 2. Constructor
 Special method called when creating an object. Initializes properties.
 
-```typescript
-class Person {
-  name: string;
-  age: number;
+```java
+public class Person {
+  private String name;
+  private int age;
 
-  constructor(name: string, age: number) {
+  public Person(String name, int age) {
     this.name = name;
     this.age = age;
   }
@@ -82,12 +85,12 @@ class Person {
 ### 3. Methods
 Functions that define what objects can do.
 
-```typescript
-class Person {
-  name: string;
+```java
+public class Person {
+  private String name;
 
-  greet(): void {
-    console.log(`Hello, I'm ${this.name}`);
+  public void greet() {
+    System.out.println("Hello, I'm " + name);
   }
 }
 ```
@@ -95,33 +98,33 @@ class Person {
 ### 4. Static Members
 Belong to the class itself, not to instances. Accessed via class name.
 
-```typescript
-class MathUtils {
-  static PI: number = 3.14159;
+```java
+public class MathUtils {
+  public static final double PI = 3.14159;
 
-  static square(x: number): number {
+  public static double square(double x) {
     return x * x;
   }
 }
 
-console.log(MathUtils.PI); // Access without creating object
-console.log(MathUtils.square(5)); // Call without creating object
+System.out.println(MathUtils.PI); // Access without creating object
+System.out.println(MathUtils.square(5)); // Call without creating object
 ```
 
 ## The `this` Keyword
 
 `this` refers to the current object instance.
 
-```typescript
-class Car {
-  brand: string;
+```java
+public class Car {
+  private String brand;
 
-  constructor(brand: string) {
+  public Car(String brand) {
     this.brand = brand; // 'this' refers to the current object
   }
 
-  display(): void {
-    console.log(this.brand); // Access current object's property
+  public void display() {
+    System.out.println(this.brand); // Access current object's property
   }
 }
 ```
@@ -134,17 +137,17 @@ class Car {
 - Each object has its own copy
 - Use `this` to access
 
-```typescript
-class Counter {
-  count: number = 0; // Instance property
+```java
+public class Counter {
+  private int count = 0; // Instance property
 
-  increment(): void { // Instance method
+  public void increment() { // Instance method
     this.count++;
   }
 }
 
-const counter1 = new Counter();
-const counter2 = new Counter();
+Counter counter1 = new Counter();
+Counter counter2 = new Counter();
 counter1.increment(); // counter1.count = 1
 counter2.increment(); // counter2.count = 1 (separate)
 ```
@@ -155,66 +158,39 @@ counter2.increment(); // counter2.count = 1 (separate)
 - Shared across all instances
 - Cannot use `this` to access instance members
 
-```typescript
-class Counter {
-  static totalCounters: number = 0; // Static property
+```java
+public class Counter {
+  private static int totalCounters = 0; // Static property
 
-  constructor() {
+  public Counter() {
     Counter.totalCounters++; // Access via class name
   }
 
-  static getTotalCounters(): number { // Static method
+  public static int getTotalCounters() { // Static method
     return Counter.totalCounters;
   }
 }
 
-const c1 = new Counter();
-const c2 = new Counter();
-console.log(Counter.getTotalCounters()); // 2 (shared)
+Counter c1 = new Counter();
+Counter c2 = new Counter();
+System.out.println(Counter.getTotalCounters()); // 2 (shared)
 ```
 
 ## Access Modifiers
 
 Control visibility of class members:
 
-```typescript
-class BankAccount {
-  public accountNumber: string;    // Accessible everywhere
-  private balance: number;          // Only within class
-  protected transactionLog: string[]; // Within class and subclasses
-  readonly createdDate: Date;       // Read-only after initialization
+```java
+public class BankAccount {
+  public String accountNumber;     // Accessible everywhere
+  private double balance;          // Only within class
+  protected String[] transactionLog; // Within class and subclasses
 
-  constructor(accountNumber: string, balance: number) {
+  public BankAccount(String accountNumber, double balance) {
     this.accountNumber = accountNumber;
     this.balance = balance;
-    this.transactionLog = [];
-    this.createdDate = new Date();
+    this.transactionLog = new String[100];
   }
-}
-```
-
-## Constructor Shorthand
-
-TypeScript allows declaring and initializing properties in constructor:
-
-```typescript
-// Verbose way
-class Person {
-  name: string;
-  age: number;
-
-  constructor(name: string, age: number) {
-    this.name = name;
-    this.age = age;
-  }
-}
-
-// Shorthand way (same result)
-class Person {
-  constructor(
-    public name: string,
-    public age: number
-  ) {}
 }
 ```
 
@@ -222,13 +198,13 @@ class Person {
 
 Properties can have default values:
 
-```typescript
-class User {
-  name: string;
-  isActive: boolean = true; // Default value
-  loginCount: number = 0;
+```java
+public class User {
+  private String name;
+  private boolean isActive = true; // Default value
+  private int loginCount = 0;      // Default value
 
-  constructor(name: string) {
+  public User(String name) {
     this.name = name;
   }
 }
@@ -237,44 +213,52 @@ class User {
 ## Real-World Examples
 
 ### Example 1: Car Class
-```typescript
-class Car {
-  constructor(
-    public brand: string,
-    public model: string,
-    public year: number,
-    private mileage: number = 0
-  ) {}
+```java
+public class Car {
+  private String brand;
+  private String model;
+  private int year;
+  private double mileage;
 
-  drive(distance: number): void {
-    this.mileage += distance;
-    console.log(`Drove ${distance} miles`);
+  public Car(String brand, String model, int year) {
+    this.brand = brand;
+    this.model = model;
+    this.year = year;
+    this.mileage = 0;
   }
 
-  getMileage(): number {
+  public void drive(double distance) {
+    this.mileage += distance;
+    System.out.println("Drove " + distance + " miles");
+  }
+
+  public double getMileage() {
     return this.mileage;
   }
 }
 ```
 
 ### Example 2: Student Class
-```typescript
-class Student {
-  static totalStudents: number = 0;
+```java
+public class Student {
+  private static int totalStudents = 0;
 
-  constructor(
-    public name: string,
-    public id: string,
-    public grade: number
-  ) {
+  private String name;
+  private String id;
+  private double grade;
+
+  public Student(String name, String id, double grade) {
+    this.name = name;
+    this.id = id;
+    this.grade = grade;
     Student.totalStudents++;
   }
 
-  study(): void {
-    console.log(`${this.name} is studying`);
+  public void study() {
+    System.out.println(this.name + " is studying");
   }
 
-  static getTotalStudents(): number {
+  public static int getTotalStudents() {
     return Student.totalStudents;
   }
 }
@@ -291,24 +275,27 @@ class Student {
 
 ## Common Mistakes
 
-```typescript
+```java
 // BAD: Not initializing properties
-class User {
-  name: string;
-  email: string;
-  // Constructor doesn't initialize - can be undefined
+public class User {
+  private String name;
+  private String email;
+  // Constructor doesn't initialize - will be null
 }
 
 // GOOD: Initialize in constructor
-class User {
-  constructor(
-    public name: string,
-    public email: string
-  ) {}
+public class User {
+  private String name;
+  private String email;
+
+  public User(String name, String email) {
+    this.name = name;
+    this.email = email;
+  }
 }
 
 // BAD: Too many responsibilities
-class GodClass {
+public class GodClass {
   // Database operations
   // Email sending
   // File handling
@@ -317,11 +304,11 @@ class GodClass {
 }
 
 // GOOD: Single responsibility
-class UserRepository {
+public class UserRepository {
   // Only database operations for users
 }
 
-class EmailService {
+public class EmailService {
   // Only email operations
 }
 ```
@@ -334,4 +321,4 @@ class EmailService {
 - **Methods**: Define object behavior
 - **Static Members**: Belong to class, not instances
 - **`this`**: Refers to current object
-- **Access Modifiers**: Control visibility of members
+- **Access Modifiers**: Control visibility of members (public, private, protected)

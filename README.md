@@ -1,6 +1,6 @@
 # Object-Oriented Programming (OOP)
 
-A comprehensive guide to Object-Oriented Programming concepts with practical examples in both **Python** and **TypeScript**.
+A comprehensive guide to Object-Oriented Programming concepts with practical examples in **Java**.
 
 ## What is OOP?
 
@@ -20,98 +20,64 @@ Object-Oriented Programming is a programming paradigm based on the concept of "o
 ```
 object-oriented-programming/
 ├── 01-class/
-│   ├── README.md        # Class concept explanation
-│   ├── bad-example.py   # Python anti-patterns
-│   ├── good-example.py  # Python proper implementation
-│   ├── bad-example.ts   # TypeScript anti-patterns
-│   └── good-example.ts  # TypeScript proper implementation
+│   ├── README.md          # Class concept explanation
+│   ├── bad-example.java   # Java anti-patterns
+│   └── GoodExample.java   # Java proper implementation
 ├── 02-object/
-│   ├── README.md
-│   ├── bad-example.py
-│   ├── good-example.py
-│   ├── bad-example.ts
-│   └── good-example.ts
+│   ├── BadExample.java
+│   └── GoodExample.java
 ├── 03-encapsulation/
 │   ├── README.md
-│   ├── bad-example.py
-│   ├── good-example.py
-│   ├── bad-example.ts
-│   └── good-example.ts
+│   ├── bad-example.java
+│   └── good-example.java
 ├── 04-abstraction/
 │   ├── README.md
-│   ├── bad-example.py
-│   ├── good-example.py
-│   ├── bad-example.ts
-│   └── good-example.ts
+│   ├── bad-example.java
+│   └── good-example.java
 ├── 05-inheritance/
 │   ├── README.md
-│   ├── bad-example.py
-│   ├── good-example.py
-│   ├── bad-example.ts
-│   └── good-example.ts
+│   ├── bad-example.java
+│   └── good-example.java
 ├── 06-polymorphism/
 │   ├── README.md
-│   ├── bad-example.py
-│   ├── good-example.py
-│   ├── bad-example.ts
-│   └── good-example.ts
-├── QUICK_REFERENCE.md   # Quick lookup guide
-├── package.json         # NPM scripts (for TypeScript)
-├── tsconfig.json        # TypeScript config
-└── README.md            # This file
+│   ├── bad-example.java
+│   └── good-example.java
+├── QUICK_REFERENCE.md     # Quick lookup guide
+└── README.md              # This file
 ```
 
 ## How to Use This Guide
 
 1. **Start with the concept folder** - Read the README to understand the principle
-2. **Study bad-example.ts** - Learn what NOT to do and why
-3. **Study good-example.ts** - See the proper implementation
+2. **Study bad-example.java** - Learn what NOT to do and why
+3. **Study GoodExample.java** - See the proper implementation
 4. **Run the examples** - Execute the code to see it in action
 
 ## Running the Examples
 
-### Python Examples
+### Java Examples
 
 ```bash
-# Python 3.8+ required (no additional dependencies needed)
+# Java 8+ required (no additional dependencies needed)
 
-# Run Python examples
-python3 01-class/bad-example.py
-python3 01-class/good-example.py
-python3 02-object/good-example.py
-python3 03-encapsulation/good-example.py
-python3 04-abstraction/good-example.py
-python3 05-inheritance/good-example.py
-python3 06-polymorphism/good-example.py
-```
+# Compile and run examples
+javac 01-class/bad-example.java && java -cp 01-class BadExample
+javac 01-class/GoodExample.java && java -cp 01-class GoodExample
 
-### TypeScript Examples
+javac 02-object/BadExample.java && java -cp 02-object BadExample
+javac 02-object/GoodExample.java && java -cp 02-object GoodExample
 
-```bash
-# Install dependencies
-npm install
+javac 03-encapsulation/bad-example.java && java -cp 03-encapsulation BadExample
+javac 03-encapsulation/good-example.java && java -cp 03-encapsulation GoodExample
 
-# Install TypeScript and ts-node globally (if not already installed)
-npm install -g typescript ts-node
+javac 04-abstraction/bad-example.java && java -cp 04-abstraction BadExample
+javac 04-abstraction/good-example.java && java -cp 04-abstraction GoodExample
 
-# Run TypeScript examples using npm scripts
-npm run class:bad
-npm run class:good
-npm run object:bad
-npm run object:good
-npm run encapsulation:bad
-npm run encapsulation:good
-npm run abstraction:good
-npm run inheritance:good
-npm run polymorphism:good
+javac 05-inheritance/bad-example.java && java -cp 05-inheritance BadExample
+javac 05-inheritance/good-example.java && java -cp 05-inheritance GoodExample
 
-# Or run directly with ts-node
-ts-node 01-class/good-example.ts
-ts-node 02-object/good-example.ts
-ts-node 03-encapsulation/good-example.ts
-ts-node 04-abstraction/good-example.ts
-ts-node 05-inheritance/good-example.ts
-ts-node 06-polymorphism/good-example.ts
+javac 06-polymorphism/bad-example.java && java -cp 06-polymorphism BadExample
+javac 06-polymorphism/good-example.java && java -cp 06-polymorphism GoodExample
 ```
 
 ---
@@ -215,10 +181,10 @@ Polymorphism allows objects of different types to be treated as objects of a com
 | Concept | Key Question | Example |
 |---------|-------------|---------|
 | **Class** | Is data organized in blueprints? | `class Car` with properties and methods |
-| **Object** | Are instances created from class? | `const myCar = new Car()` |
-| **Encapsulation** | Is internal state protected? | Private properties with public getters/setters |
+| **Object** | Are instances created from class? | `Car myCar = new Car()` |
+| **Encapsulation** | Is internal state protected? | Private fields with public getters/setters |
 | **Abstraction** | Are complex details hidden? | Abstract classes/interfaces hiding implementation |
-| **Inheritance** | Does it create an "is-a" relationship? | `Dog extends Animal` |
+| **Inheritance** | Does it create an "is-a" relationship? | `class Dog extends Animal` |
 | **Polymorphism** | Can different types be used interchangeably? | `Shape[]` containing Circle, Square, Triangle |
 
 ---
@@ -251,20 +217,20 @@ Polymorphism allows objects of different types to be treated as objects of a com
 
 ## Common Anti-Patterns
 
-```typescript
+```java
 // BAD: Not using classes
-let userName = 'John';
-let userAge = 25;
+String userName = "John";
+int userAge = 25;
 // Data scattered everywhere
 
 // BAD: Breaking Encapsulation
 class User {
-  public password: string; // Never expose sensitive data!
+  public String password; // Never expose sensitive data!
 }
 
 // BAD: Leaking Abstraction
 class Database {
-  query(sql: string) { // Exposing SQL implementation detail
+  public void query(String sql) { // Exposing SQL implementation detail
     // Users shouldn't need to know SQL
   }
 }
@@ -276,10 +242,10 @@ class Square extends Circle { // Square is NOT a Circle!
 
 // BAD: Breaking Polymorphism
 class Bird {
-  fly() { console.log('Flying'); }
+  public void fly() { System.out.println("Flying"); }
 }
 class Penguin extends Bird {
-  fly() { throw new Error('Cannot fly'); } // Violates substitutability
+  public void fly() { throw new UnsupportedOperationException("Cannot fly"); } // Violates substitutability
 }
 ```
 
@@ -359,25 +325,19 @@ class Penguin extends Bird {
 
 ---
 
-## Language Comparison for OOP
+## Java for OOP
 
-### Python Advantages
-1. **Simple Syntax**: Clean, readable code
-2. **Duck Typing**: Flexible, dynamic typing
-3. **Multiple Inheritance**: Supports multiple parent classes
-4. **Properties**: Built-in @property decorator
-5. **ABC Module**: Abstract base classes
-6. **Magic Methods**: `__init__`, `__str__`, etc.
-7. **No Compilation**: Run directly
-
-### TypeScript Advantages
+### Java Advantages
 1. **Strong Typing**: Catch errors at compile time
-2. **Interfaces**: Define contracts explicitly
-3. **Access Modifiers**: public, private, protected, readonly
+2. **Interfaces**: Define contracts explicitly with clear syntax
+3. **Access Modifiers**: public, private, protected, default
 4. **Abstract Classes**: Enforce subclass implementation
 5. **Generics**: Type-safe polymorphism
-6. **Decorators**: Meta-programming capabilities
-7. **Type Guards**: Runtime type checking
+6. **Rich Standard Library**: Extensive built-in functionality
+7. **Platform Independent**: Write once, run anywhere (JVM)
+8. **Industry Standard**: Widely used in enterprise applications
+9. **Excellent Tooling**: IDEs like IntelliJ IDEA, Eclipse
+10. **Strong OOP Foundation**: Designed with OOP principles from the ground up
 
 ---
 
@@ -424,82 +384,88 @@ OOP concepts support SOLID principles:
 - **QUICK_REFERENCE.md** - Condensed cheat sheet
 - Each concept folder contains detailed examples
 - All examples include explanatory comments
-- TypeScript official documentation: https://www.typescriptlang.org/docs/
+- Java official documentation: https://docs.oracle.com/javase/tutorial/java/
+- Effective Java by Joshua Bloch (recommended reading)
 
 ---
 
 ## Code Example Preview
 
-```typescript
+```java
 // Class and Object
 class Car {
-  constructor(
-    private brand: string,
-    private model: string
-  ) {}
+  private String brand;
+  private String model;
 
-  drive(): void {
-    console.log(`Driving ${this.brand} ${this.model}`);
+  public Car(String brand, String model) {
+    this.brand = brand;
+    this.model = model;
+  }
+
+  public void drive() {
+    System.out.println("Driving " + brand + " " + model);
   }
 }
 
-const myCar = new Car('Toyota', 'Camry');
+Car myCar = new Car("Toyota", "Camry");
 myCar.drive();
 
 // Encapsulation: Private data with controlled access
 class BankAccount {
-  private balance: number = 0;
+  private double balance = 0;
 
-  deposit(amount: number): void {
-    if (amount > 0) this.balance += amount;
+  public void deposit(double amount) {
+    if (amount > 0) balance += amount;
   }
 
-  getBalance(): number {
-    return this.balance;
+  public double getBalance() {
+    return balance;
   }
 }
 
 // Abstraction: Interface hides implementation
 interface PaymentProcessor {
-  processPayment(amount: number): void;
+  void processPayment(double amount);
 }
 
 // Inheritance: Shared behavior
 class Animal {
-  eat(): void { console.log('Eating'); }
+  public void eat() { System.out.println("Eating"); }
 }
 class Dog extends Animal {
-  bark(): void { console.log('Woof!'); }
+  public void bark() { System.out.println("Woof!"); }
 }
 
 // Polymorphism: Same interface, different behavior
 class CreditCard implements PaymentProcessor {
-  processPayment(amount: number) { /* Credit card logic */ }
+  public void processPayment(double amount) { /* Credit card logic */ }
 }
 class PayPal implements PaymentProcessor {
-  processPayment(amount: number) { /* PayPal logic */ }
+  public void processPayment(double amount) { /* PayPal logic */ }
 }
 ```
 
 ---
 
-## Why Both Languages?
+## Why Java?
 
-### Python
-- Beginner-friendly syntax
-- Popular in education, data science, and backend
-- Great for learning OOP concepts quickly
-- No compilation step needed
+### Perfect for Learning OOP
+- **OOP-First Language**: Java was designed from the ground up with OOP principles
+- **Explicit and Clear**: Everything must be declared, making concepts more visible
+- **Strong Type Safety**: Catch OOP design mistakes at compile time
+- **Industry Standard**: Most widely used language in enterprise and Android development
+- **Comprehensive**: All OOP features (classes, interfaces, abstract classes, inheritance, polymorphism)
+- **Excellent Learning Resources**: Vast ecosystem of tutorials, documentation, and community support
+- **Professional Skills**: Learning Java OOP directly translates to job-ready skills
 
-### TypeScript
-- Strong typing catches OOP design errors early
-- Interfaces and abstract classes are first-class citizens
-- Access modifiers enforce encapsulation
-- Popular in modern web development
-- Excellent tooling and IDE support
-
-Both languages demonstrate the same OOP principles with their own idioms!
+### Java's OOP Strengths
+- **Interfaces**: First-class support for defining contracts
+- **Abstract Classes**: Clear separation of interface and partial implementation
+- **Encapsulation**: Strong access modifiers (public, private, protected)
+- **Inheritance**: Single class inheritance with multiple interface implementation
+- **Polymorphism**: Method overloading and overriding with clear syntax
+- **Static Typing**: Prevents many OOP design errors before runtime
 
 ---
 
-**Happy learning! Master OOP to write clean, maintainable, and scalable code.**
+**Happy learning! Master OOP with Java to write clean, maintainable, and scalable code.**

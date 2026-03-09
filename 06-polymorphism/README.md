@@ -1,256 +1,251 @@
 # Polymorphism
 
 ## Definition
-Polymorphism (Greek: "many forms") is the ability of objects of different types to be accessed through the same interface. It allows a single interface to represent different underlying forms (data types). The same method call can produce different behaviors depending on the object type.
 
-## Why It Matters
-- **Flexibility**: Write code that works with multiple types
-- **Extensibility**: Add new types without changing existing code
-- **Code Reuse**: Single interface, multiple implementations
-- **Loose Coupling**: Depend on abstractions, not concrete classes
-- **Simplified Code**: Treat different objects uniformly
-
-## Types of Polymorphism
-
-### 1. Compile-Time (Static) Polymorphism
-- **Method Overloading**: Same method name, different parameters
-- **Operator Overloading**: Not supported in TypeScript/JavaScript
-
-### 2. Runtime (Dynamic) Polymorphism
-- **Method Overriding**: Subclass provides different implementation
-- **Interface Implementation**: Multiple classes implement same interface
-- **Duck Typing**: If it walks like a duck and quacks like a duck...
+**Polymorphism**: The ability of objects of different types to be treated as objects of a common parent type, allowing the same method call to behave differently based on the actual object type. "Poly" = many, "morph" = forms.
 
 ## Key Concepts
 
-### 1. Substitutability
-Any subclass should be substitutable for its parent class.
+- **Compile-time Polymorphism**: Method overloading
+- **Runtime Polymorphism**: Method overriding
+- **Interfaces**: Define common contract
+- **Substitutability**: Use subclass where superclass expected
+- **Dynamic Binding**: Method resolution at runtime
 
-### 2. Common Interface
-Different classes share the same method signatures.
+## Why Polymorphism Matters
 
-### 3. Different Behavior
-Each class implements methods differently.
+1. **Flexibility**: Write code that works with multiple types
+2. **Extensibility**: Add new types without changing existing code
+3. **Maintainability**: No type checking or switch statements
+4. **Open/Closed Principle**: Open for extension, closed for modification
+5. **Cleaner Code**: Eliminate conditional logic
 
-### 4. Dynamic Dispatch
-Method calls resolved at runtime based on actual object type.
+## Runtime Polymorphism (Method Overriding)
 
-## Real-World Analogy
-
-**Universal Remote Control**:
-- One remote (interface) works with TV, DVD, Stereo (different types)
-- "Power" button (method) works on all, but does different things internally
-- TV: turns TV on/off
-- DVD: turns DVD player on/off
-- Stereo: turns stereo on/off
-
-**Payment Methods**:
-- `pay(amount)` works for credit card, PayPal, crypto
-- Same interface, different implementations
-
-## TypeScript Polymorphism Patterns
-
-### Interface-Based Polymorphism
-```typescript
-interface Shape {
-  draw(): void;
+```java
+public interface Shape {
+  double getArea();
+  void draw();
 }
 
-class Circle implements Shape {
-  draw() { console.log('Drawing circle'); }
+public class Circle implements Shape {
+  private double radius;
+
+  public Circle(double radius) {
+    this.radius = radius;
+  }
+
+  @Override
+  public double getArea() {
+    return Math.PI * radius * radius;
+  }
+
+  @Override
+  public void draw() {
+    System.out.println("Drawing circle");
+  }
 }
 
-class Square implements Shape {
-  draw() { console.log('Drawing square'); }
+public class Rectangle implements Shape {
+  private double width, height;
+
+  public Rectangle(double width, double height) {
+    this.width = width;
+    this.height = height;
+  }
+
+  @Override
+  public double getArea() {
+    return width * height;
+  }
+
+  @Override
+  public void draw() {
+    System.out.println("Drawing rectangle");
+  }
 }
 
 // Polymorphic usage
-const shapes: Shape[] = [new Circle(), new Square()];
-shapes.forEach(s => s.draw()); // Different behavior
+Shape[] shapes = {new Circle(5), new Rectangle(4, 6)};
+for (Shape shape : shapes) {
+  shape.draw();  // Different behavior for each shape!
+}
 ```
 
-### Inheritance-Based Polymorphism
-```typescript
-class Animal {
-  makeSound() { console.log('Some sound'); }
+## Compile-time Polymorphism (Method Overloading)
+
+```java
+public class Calculator {
+  // Same method name, different parameters
+  public int add(int a, int b) {
+    return a + b;
+  }
+
+  public double add(double a, double b) {
+    return a + b;
+  }
+
+  public int add(int a, int b, int c) {
+    return a + b + c;
+  }
 }
 
-class Dog extends Animal {
-  makeSound() { console.log('Woof'); }
+Calculator calc = new Calculator();
+calc.add(5, 3);        // Calls int version
+calc.add(5.5, 3.2);    // Calls double version
+calc.add(1, 2, 3);     // Calls three-parameter version
+```
+
+## Polymorphism with Inheritance
+
+```java
+public abstract class Animal {
+  protected String name;
+
+  public Animal(String name) {
+    this.name = name;
+  }
+
+  public abstract void makeSound();
 }
 
-class Cat extends Animal {
-  makeSound() { console.log('Meow'); }
+public class Dog extends Animal {
+  public Dog(String name) {
+    super(name);
+  }
+
+  @Override
+  public void makeSound() {
+    System.out.println(name + " says Woof!");
+  }
 }
 
-const animals: Animal[] = [new Dog(), new Cat()];
-animals.forEach(a => a.makeSound()); // Polymorphic calls
+public class Cat extends Animal {
+  public Cat(String name) {
+    super(name);
+  }
+
+  @Override
+  public void makeSound() {
+    System.out.println(name + " says Meow!");
+  }
+}
+
+// Polymorphic method
+public void makeAnimalSpeak(Animal animal) {
+  animal.makeSound();  // Calls appropriate method
+}
+
+makeAnimalSpeak(new Dog("Buddy"));  // Woof!
+makeAnimalSpeak(new Cat("Whiskers")); // Meow!
+```
+
+## Bad Practice vs Good Practice
+
+```java
+// BAD: Type checking with instanceof
+public void processShape(Shape shape) {
+  if (shape instanceof Circle) {
+    Circle circle = (Circle) shape;
+    // Circle-specific code
+  } else if (shape instanceof Rectangle) {
+    Rectangle rect = (Rectangle) shape;
+    // Rectangle-specific code
+  }
+}
+
+// GOOD: Polymorphism
+public void processShape(Shape shape) {
+  shape.draw();  // Polymorphic call
+  double area = shape.getArea();
+  System.out.println("Area: " + area);
+}
+```
+
+## Collections with Polymorphism
+
+```java
+List<Animal> animals = new ArrayList<>();
+animals.add(new Dog("Buddy"));
+animals.add(new Cat("Whiskers"));
+animals.add(new Dog("Max"));
+
+// Process all polymorphically
+for (Animal animal : animals) {
+  animal.makeSound();
+}
+```
+
+## Strategy Pattern Example
+
+```java
+public interface PaymentStrategy {
+  void pay(double amount);
+}
+
+public class CreditCard implements PaymentStrategy {
+  public void pay(double amount) {
+    System.out.println("Paid $" + amount + " with credit card");
+  }
+}
+
+public class PayPal implements PaymentStrategy {
+  public void pay(double amount) {
+    System.out.println("Paid $" + amount + " with PayPal");
+  }
+}
+
+public class ShoppingCart {
+  private PaymentStrategy paymentStrategy;
+
+  public void setPaymentStrategy(PaymentStrategy strategy) {
+    this.paymentStrategy = strategy;
+  }
+
+  public void checkout(double amount) {
+    paymentStrategy.pay(amount);  // Polymorphic!
+  }
+}
+
+// Switch payment methods at runtime
+ShoppingCart cart = new ShoppingCart();
+cart.setPaymentStrategy(new CreditCard());
+cart.checkout(100);
+
+cart.setPaymentStrategy(new PayPal());
+cart.checkout(200);
 ```
 
 ## Benefits
 
-1. **Extensibility**: Add new types without modifying existing code
-2. **Flexibility**: Single function handles multiple types
-3. **Maintainability**: Changes localized to specific classes
-4. **Testability**: Easy to mock with different implementations
-5. **Code Clarity**: Clean, simple interfaces
-6. **Loose Coupling**: Depend on abstractions
-
-## When to Use
-
-- Multiple classes share common behavior with different implementations
-- Strategy Pattern (interchangeable algorithms)
-- Factory Pattern (creating different types)
-- Plugin architectures
-- Framework/library design
-- Collections of different types
-
-## Polymorphism vs Other Concepts
-
-| Concept | Focus | Example |
-|---------|-------|---------|
-| **Polymorphism** | Many forms | Shape: Circle, Square, Triangle |
-| **Encapsulation** | Data hiding | Private fields, public methods |
-| **Abstraction** | Hiding complexity | Interface without implementation |
-| **Inheritance** | Code reuse | Dog extends Animal |
-
-## Method Overriding Rules
-
-1. **Same signature**: Name and parameters must match
-2. **Same or broader access**: Can't reduce visibility
-3. **Same or subtype return**: Covariant returns allowed
-4. **Call super**: Optionally use parent implementation
-
-## Common Patterns Using Polymorphism
-
-### 1. Strategy Pattern
-```typescript
-interface SortStrategy {
-  sort(data: number[]): number[];
-}
-
-class BubbleSort implements SortStrategy { /*...*/ }
-class QuickSort implements SortStrategy { /*...*/ }
-```
-
-### 2. Factory Pattern
-```typescript
-interface Product { use(): void; }
-
-class ConcreteProductA implements Product { /*...*/ }
-class ConcreteProductB implements Product { /*...*/ }
-```
-
-### 3. Observer Pattern
-```typescript
-interface Observer {
-  update(data: any): void;
-}
-```
-
-## Design Principles
-
-- **Open/Closed Principle**: Open for extension, closed for modification
-- **Liskov Substitution**: Subclasses must be substitutable
-- **Dependency Inversion**: Depend on abstractions
-- **Interface Segregation**: Many specific interfaces
-
-## Testing Benefits
-
-```typescript
-// Real implementation
-class RealPaymentProcessor implements PaymentProcessor {
-  process(amount: number) { /* API call */ }
-}
-
-// Mock for testing
-class MockPaymentProcessor implements PaymentProcessor {
-  process(amount: number) { return true; }
-}
-
-// Same interface - easy to swap
-class OrderService {
-  constructor(private processor: PaymentProcessor) {}
-}
-```
-
-## Common Mistakes
-
-```typescript
-// ❌ BAD: Type checking defeats polymorphism
-function process(shape: Shape) {
-  if (shape instanceof Circle) {
-    // Handle circle
-  } else if (shape instanceof Square) {
-    // Handle square
-  }
-  // Adding new shape requires modifying this function!
-}
-
-// ✅ GOOD: Let polymorphism handle it
-function process(shape: Shape) {
-  shape.draw(); // Each shape knows how to draw itself
-}
-```
-
-## Runtime vs Compile-Time Polymorphism
-
-| Runtime | Compile-Time |
-|---------|--------------|
-| Method overriding | Method overloading |
-| Resolved at runtime | Resolved at compile-time |
-| Inheritance/interfaces | Same class, different signatures |
-| More flexible | More performant |
-
-## Duck Typing in TypeScript
-
-```typescript
-// If it has draw(), it's drawable
-interface Drawable {
-  draw(): void;
-}
-
-// No need to explicitly implement interface
-class Circle {
-  draw() { console.log('Circle'); }
-}
-
-function render(obj: Drawable) {
-  obj.draw();
-}
-
-render(new Circle()); // Works!
-```
+1. **No type checking**: Eliminate if/instanceof chains
+2. **Extensible**: Add new types without modifying existing code
+3. **Maintainable**: Changes localized to specific classes
+4. **Testable**: Easy to mock interfaces
+5. **Flexible**: Change behavior at runtime
 
 ## Best Practices
 
-1. **Program to interfaces**: Not concrete implementations
-2. **Keep interfaces focused**: Single responsibility
-3. **Use abstract classes**: For shared implementation
-4. **Avoid type checking**: Let polymorphism work
-5. **Follow LSP**: Subtypes must be substitutable
-6. **Shallow hierarchies**: Avoid deep inheritance
+1. **Program to interfaces**, not implementations
+2. **Avoid type checking** (instanceof, switch on type)
+3. **Use method overriding** for runtime polymorphism
+4. **Follow Open/Closed Principle**
+5. **Keep interfaces focused** and cohesive
+6. **Use abstract classes** for shared behavior
 
-## Red Flags (Broken Polymorphism)
+## Common Patterns
 
-- Checking types with `instanceof`
-- Long if-else chains checking types
-- Type casting everywhere
-- Methods throwing "not supported"
-- Subclasses radically different from parent
+- **Strategy Pattern**: Interchangeable algorithms
+- **Factory Pattern**: Create objects polymorphically
+- **Observer Pattern**: Notify multiple subscribers
+- **Template Method**: Define algorithm skeleton
 
-## Related Concepts
+## Summary
 
-- Enables **Strategy Pattern**
-- Supports **Open/Closed Principle**
-- Requires **Liskov Substitution**
-- Works with **Abstraction**
-- Enhanced by **Interfaces**
-
-## Real-World Examples
-
-- **Shapes**: Circle, Rectangle, Triangle all implement draw()
-- **Animals**: Dog, Cat, Bird all implement makeSound()
-- **Payments**: CreditCard, PayPal, Crypto all implement pay()
-- **Storage**: LocalStorage, S3, Azure all implement save()
-- **Notifications**: Email, SMS, Push all implement send()
+- **Polymorphism** = Many forms of the same interface
+- **Runtime polymorphism** via method overriding
+- **Compile-time polymorphism** via method overloading
+- Use **interfaces** and **abstract classes** for contracts
+- **Eliminate type checking** with polymorphic design
+- **Open/Closed Principle**: Add types without changing code
+- Enables **flexible, extensible** designs

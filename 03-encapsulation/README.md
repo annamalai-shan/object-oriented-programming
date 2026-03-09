@@ -1,144 +1,109 @@
 # Encapsulation
 
 ## Definition
-Encapsulation is the bundling of data (properties) and methods that operate on that data within a single unit (class), while restricting direct access to some of the object's components. It's about hiding the internal state and requiring all interaction to be performed through an object's methods.
 
-## Why It Matters
-- **Data Protection**: Prevents unauthorized or invalid modifications
-- **Validation**: Control how data is set and retrieved
-- **Flexibility**: Internal implementation can change without affecting external code
-- **Reduced Coupling**: Other classes don't depend on internal details
-- **Better Maintenance**: Changes are localized within the class
+**Encapsulation**: The bundling of data (fields) and methods that operate on that data within a single unit (class), while hiding internal implementation details and restricting direct access to some components.
 
-## Key Principles
+## Key Concepts
 
-### 1. Data Hiding
-Keep internal state private and expose only what's necessary through public methods.
+- **Data Hiding**: Keep fields private
+- **Controlled Access**: Provide public methods (getters/setters)
+- **Validation**: Enforce business rules in methods
+- **Information Hiding**: Hide implementation details
 
-### 2. Controlled Access
-Use getters and setters to control how properties are accessed and modified.
+## Why Encapsulation Matters
 
-### 3. Validation
-Validate data before accepting it into the object's state.
+1. **Data Protection**: Prevent invalid state
+2. **Flexibility**: Change implementation without affecting users
+3. **Security**: Hide sensitive data
+4. **Maintainability**: Localize changes
+5. **Validation**: Enforce business rules
 
-### 4. Information Hiding
-Hide implementation details; expose only the interface.
+## Java Encapsulation Example
 
-## TypeScript Access Modifiers
-
-- **public**: Accessible from anywhere (default)
-- **private**: Only accessible within the class
-- **protected**: Accessible within the class and subclasses
-- **readonly**: Can only be set during initialization
-
-## Real-World Analogy
-
-Think of a car's gas tank:
-- You can't directly access the tank to put gas in (private)
-- You use the fuel cap opening (public interface)
-- The car ensures only proper fuel goes in (validation)
-- The internal tank structure can change without affecting how you fill it
-
-## Common Violations
-
-```typescript
-// ❌ BAD: Direct property access
-class User {
-  public email: string;
-  public password: string; // Security risk!
+```java
+// BAD: No encapsulation
+public class BankAccount {
+  public double balance; // Anyone can modify!
+  public String pin;     // Security breach!
 }
 
-// ❌ BAD: No validation
-class BankAccount {
-  public balance: number;
-}
-account.balance = -1000; // Should not be allowed!
+// GOOD: Proper encapsulation
+public class BankAccount {
+  private double balance;  // Hidden
+  private String pin;      // Hidden
 
-// ❌ BAD: Exposing internal structure
-class ShoppingCart {
-  public items: Item[]; // Direct array manipulation
+  public void deposit(double amount) {
+    if (amount > 0) {
+      balance += amount;
+    }
+  }
+
+  public boolean withdraw(double amount, String enteredPin) {
+    if (!pin.equals(enteredPin)) return false;
+    if (amount > balance) return false;
+    balance -= amount;
+    return true;
+  }
+
+  public double getBalance(String enteredPin) {
+    if (!pin.equals(enteredPin)) return -1;
+    return balance;
+  }
+}
+```
+
+## Access Modifiers in Java
+
+| Modifier | Class | Package | Subclass | World |
+|----------|-------|---------|----------|-------|
+| **public** | ✓ | ✓ | ✓ | ✓ |
+| **protected** | ✓ | ✓ | ✓ | ✗ |
+| **default** | ✓ | ✓ | ✗ | ✗ |
+| **private** | ✓ | ✗ | ✗ | ✗ |
+
+## Getters and Setters
+
+```java
+public class User {
+  private String name;
+  private int age;
+
+  // Getter - read-only access
+  public String getName() {
+    return name;
+  }
+
+  // Setter - controlled write access with validation
+  public void setAge(int age) {
+    if (age >= 0 && age <= 150) {
+      this.age = age;
+    }
+  }
 }
 ```
 
 ## Best Practices
 
-```typescript
-// ✅ GOOD: Private properties with controlled access
-class User {
-  private email: string;
-  private password: string;
-
-  setEmail(email: string): void {
-    if (this.isValidEmail(email)) {
-      this.email = email;
-    }
-  }
-
-  private isValidEmail(email: string): boolean {
-    return email.includes('@');
-  }
-}
-
-// ✅ GOOD: Validation in setters
-class BankAccount {
-  private balance: number = 0;
-
-  deposit(amount: number): void {
-    if (amount > 0) {
-      this.balance += amount;
-    }
-  }
-
-  withdraw(amount: number): boolean {
-    if (amount > 0 && amount <= this.balance) {
-      this.balance -= amount;
-      return true;
-    }
-    return false;
-  }
-
-  getBalance(): number {
-    return this.balance;
-  }
-}
-
-// ✅ GOOD: Hiding internal structure
-class ShoppingCart {
-  private items: Item[] = [];
-
-  addItem(item: Item): void {
-    this.items.push(item);
-  }
-
-  getItemCount(): number {
-    return this.items.length;
-  }
-
-  getItems(): readonly Item[] {
-    return [...this.items]; // Return copy, not reference
-  }
-}
-```
+1. **Make fields private** by default
+2. **Provide public methods** for controlled access
+3. **Validate input** in setters
+4. **Return copies** of mutable objects to prevent external modification
+5. **Hide implementation details** from users
+6. **Use immutable objects** where appropriate
 
 ## Benefits
 
-1. **Security**: Sensitive data stays protected
-2. **Integrity**: Data validation ensures correctness
-3. **Maintainability**: Internal changes don't break external code
-4. **Debugging**: Easier to track where state changes occur
-5. **Encapsulation**: Clear boundaries between public API and internal implementation
+- **Security**: Sensitive data protected
+- **Validation**: Invalid states prevented
+- **Flexibility**: Implementation can change without breaking code
+- **Debugging**: Easier to track data changes
+- **Maintenance**: Changes localized to one place
 
-## When to Use
+## Summary
 
-- **Always** - Encapsulation is a fundamental OOP principle
-- Especially when dealing with sensitive data
-- When state requires validation
-- When you need to maintain invariants
-- When you want to log or track property changes
-
-## Related Concepts
-
-- Works hand-in-hand with **Abstraction**
-- Enables **Information Hiding**
-- Supports **Single Responsibility Principle** (SOLID)
-- Foundation for **Data Integrity**
+- **Encapsulation** = Data hiding + Controlled access
+- Use **private fields** and **public methods**
+- **Validate** data in setters
+- **Protect** sensitive information
+- **Change implementation** without affecting users
